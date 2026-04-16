@@ -1,0 +1,31 @@
+# Java / Maven
+**/target/
+**/*.jar
+**/*.war
+.mvn/wrapper/maven-wrapper.jar
+
+# IDEs (IntelliJ, Eclipse, VS Code, Netbeans)
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+.nb-gradle/
+
+# Neovim
+*.swp
+*.swo
+undo/
+.netrwhist
+
+# Infraestructura (CRÍTICO)
+# Esto evita que subas los datos de tu base de datos al repo
+**/data/
+**/mysql_data/
+**/mongo_data/
+.env
+
+# Logs y Temporales
+*.log
+tmp/
