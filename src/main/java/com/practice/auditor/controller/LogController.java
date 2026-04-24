@@ -1,13 +1,12 @@
 package com.practice.auditor.controller;
 
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.http.ResponseEntity;
 import com.practice.auditor.model.EventDto;
 import com.practice.auditor.service.LogService;
 import org.springframework.web.bind.annotation.RequestMapping;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/logs")
@@ -18,15 +17,9 @@ public class LogController {
 		this.logService = logService;
 	}
 
-	@PostMapping
-	public ResponseEntity<String> loadLog(@RequestBody EventDto event) {
-		logService.readLog(event);
-		return ResponseEntity.ok("Log recibido");
-	}
-
 	@GetMapping
-	public ResponseEntity<EventDto> showLogs() {
-		EventDto event = logService.showLog();
-		return ResponseEntity.ok(event);
+	public ResponseEntity<List<EventDto>> showLogs() {
+		List<EventDto> events = logService.showLog();
+		return ResponseEntity.ok(events);
 	}
 }

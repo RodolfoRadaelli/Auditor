@@ -2,20 +2,25 @@ package com.practice.auditor.service;
 
 import com.practice.auditor.model.EventDto;
 import org.springframework.stereotype.Service;
+import com.practice.auditor.repository.EventRepository;
+import java.util.List;
 
 @Service
 public class LogServiceImpl implements LogService {
 
-	private EventDto lastEvent = new EventDto();
+	private final EventRepository eventRepository;
 
-	@Override
-	public void readLog(EventDto event) {
-		lastEvent = event;
+	public LogServiceImpl(EventRepository eventRepository) {
+		this.eventRepository = eventRepository;
 	}
 
 	@Override
-	public EventDto showLog() {
+	public void readLog(EventDto event) {
+		eventRepository.save(event);
+	}
 
-		return lastEvent;
+	@Override
+	public List<EventDto> showLog() {
+		return eventRepository.findAll();
 	}
 }
