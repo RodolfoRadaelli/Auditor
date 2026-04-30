@@ -26,4 +26,12 @@ public class LogController {
 		List<EventDto> events = logService.showLog();
 		return ResponseEntity.ok(events);
 	}
+
+	@Operation(summary = "Crear log sincronicamente", description = "Se usa un Feign Client para crear un log.")
+	@GetMapping("/createLog")
+	public ResponseEntity<String> createLog() {
+		logService.readLog();
+		return ResponseEntity.ok("Event creado");
+	}
+
 }

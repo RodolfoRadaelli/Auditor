@@ -8,4 +8,6 @@ public interface LogService {
 	public void readLog(EventDto event);
 
 	public List<EventDto> showLog();
+
+	public void readLog();
 }

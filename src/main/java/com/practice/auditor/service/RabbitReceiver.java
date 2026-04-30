@@ -9,7 +9,7 @@ import com.practice.auditor.service.LogService;
 public class RabbitReceiver {
 	private final LogService logService;
 
-	public RabbitReceiver(LogService logService){
+	public RabbitReceiver(LogService logService) {
 		this.logService = logService;
 	}
 
